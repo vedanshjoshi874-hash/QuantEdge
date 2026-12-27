@@ -1,0 +1,11 @@
+{
+  "symbols": ["TCS.NS", "RELIANCE.NS", "LT.NS", "TITAN.NS", "SUNPHARMA.NS"],
+  "benchmark": "^NSEI",
+  "download_start": "2021-01-01",
+  "download_end_exclusive": "2026-12-27",
+  "development": ["2022-01-01", "2024-12-31"],
+  "validation": ["2025-01-01", "2025-12-31"],
+  "test": ["2026-01-01", "2026-12-26"],
+  "initial_capital": 100000,
+  "weights": {"trend": 0.25, "momentum": 0.20, "peg": 0.15, "volatility": 0.15, "resilience": 0.25}
+}
