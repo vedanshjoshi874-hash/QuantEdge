@@ -21,21 +21,28 @@ def validate(frame):
 def main():
     import yfinance as yf
     cfg = json.loads((ROOT / "config.json").read_text())
+    # Pre-holdout downloads stop after the last validation session.
+    end = (pd.Timestamp(cfg["validation"][1]) + pd.Timedelta(days=1)).date().isoformat()
+    if end > "2026-01-01":
+        raise ValueError("Download would enter the holdout")
     out = ROOT / "data/raw"
     out.mkdir(parents=True, exist_ok=True)
     failures = []
     for symbol in cfg["symbols"] + [cfg["benchmark"]]:
+        path = out / (symbol.replace("^", "") + ".csv")
+        if path.exists():
+            print(f"Keeping existing {path.name}")
+            continue
         try:
-            frame = yf.Ticker(symbol).history(start=cfg["download_start"], end=cfg["download_end_exclusive"], interval="1d", auto_adjust=False, actions=True, raise_errors=True)
+            frame = yf.Ticker(symbol).history(start=cfg["download_start"], end=end, interval="1d", auto_adjust=False, actions=True, raise_errors=True)
             frame.index = pd.DatetimeIndex(frame.index).tz_localize(None).normalize()
             frame.index.name = "Date"
             frame = frame.sort_index()
             validate(frame)
             first, last = frame.index.min(), frame.index.max()
-            if first > pd.Timestamp(cfg["download_start"]) + pd.Timedelta(days=14) or last < pd.Timestamp(cfg["download_end_exclusive"]) - pd.Timedelta(days=10):
+            if last >= pd.Timestamp(end) or first > pd.Timestamp(cfg["download_start"]) + pd.Timedelta(days=14) or last < pd.Timestamp(end) - pd.Timedelta(days=10):
                 raise ValueError(f"Unexpected date coverage: {first.date()} to {last.date()}")
-            path = out / (symbol.replace("^", "") + ".csv")
-            frame.to_csv(path)
+            frame.to_csv(path, mode="x")
             print(f"OK {symbol}: {len(frame)} rows, {first.date()} to {last.date()}")
         except Exception as exc:
             failures.append(symbol)

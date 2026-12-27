@@ -4,3 +4,30 @@
 - ChatGPT proposed trailing historical PEG instead of current PEG to avoid future information. Historical EPS availability and split alignment are not yet verified.
 - Initial data-validation tests use synthetic rows only. Live downloads and strategy performance are not yet verified.
 - Record actual errors, rejected suggestions, corrections and human verification here as work progresses.
+
+## Historical data discrepancy
+
+The validation engine detected an additional trading date
+(2026-01-15) in all five equity datasets.
+
+Verified against official NSE Circular NSE/CMTR/72260.
+The equity market was closed on this date.
+
+Removed the invalid rows, preserved original data backups,
+and retained strict date alignment checks.
+
+Source:
+https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf
+
+## 27 December 2026 · QuantEdge audit
+Codex reviewed the existing engine and optimizer using AGENTS.md and UPDATE.md because PROJECT_CONTEXT.md was missing. The original optimizer sliced after loading all dates and ranked isolated Sharpe maxima. The runner ignored the selection. Added bounded loading, explicit thresholds, neighbor ranking and separate research outputs. Corrected ATR percentile endpoints and invalid volume denominators. Retained volume because the local EPS template contains no observations. No live feeds or new EPS collection. Added accounting, causality-related boundary and benchmark checks. Historical data and backups left intact.
+
+Ran 112 configurations on development only and selected buy 25, sell 0 using the prespecified neighbor score. Ran unchanged on 2025. Net returns 18.80% development and 1.34% validation lagged Nifty in every calendar year. At 40 bps per side validation fell to −0.32%. Without resilience validation returned −1.68% and development 12.71%. Momentum removal improved development but hurt validation. All five retained. Generated annual/monthly reports, five ablations per window and cost sweeps. 11 tests passed. No holdout evaluation, push or deployment.
+
+## Final factor decision · 27 December 2026
+
+PEG is excluded for this hackathon. Reliable point-in-time earnings vintages and consistent share adjustments could not be established within the deadline. Volume confirmation is the permanent fifth input alongside trend, momentum, volatility and Relative Market Resilience. No fundamental data collection is planned. Removed the alternate calculation, CLI choice and obsolete test. Aligned defaults with the reviewed candidate. Historical replays matched both saved equity curves and trade P&L. No additional optimization or holdout execution.
+
+## Public checkpoint preparation
+
+Reviewed Yahoo Finance redistribution guidance. Excluded vendor data, backups and detailed daily or execution records. Documented local reproduction and restricted the downloader to pre-holdout dates without overwriting snapshots. No trading parameters changed. No holdout evaluation.

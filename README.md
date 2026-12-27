@@ -1,27 +1,43 @@
-# QuantEdge: Phase 1
+# QuantEdge
 
-Historical data pipeline for the Dumroo 5-Factor Trading Decision System hackathon. No real-money trading. This is a starter, not the final engine.
+Historical, long-only Indian equity research with five explainable factors. The selected strategy uses trend (10%), momentum (20%), volume confirmation (20%), volatility (20%) and Relative Market Resilience (30%). Closing scores of at least 25 queue buys. Scores of zero or below queue exits. Orders execute at the next open subject to risk rules.
 
-## Setup (Ubuntu)
+[Strategy review](STRATEGY_REVIEW.md) · [Methodology](RESEARCH.md) · [Progress](PROGRESS.md)
+
+## Run locally
+
+Use Python 3.12 and the existing virtual environment. For a fresh checkout create it with `python3 -m venv .venv` first.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python download_data.py
-python -m pytest -q
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python download_data.py
+.venv/bin/python run_backtest.py --period development --ablation
+.venv/bin/python run_backtest.py --period validation --ablation
+.venv/bin/python -m pytest -q
+.venv/bin/python -m streamlit run dashboard.py
 ```
 
-The download needs internet access. The script saves Yahoo Finance daily OHLCV and corporate action fields as CSV and reports coverage, not returns. Yahoo Close is generally split-adjusted, not dividend-adjusted; verify corporate actions and align EPS share basis before backtesting. Do not mix adjusted close with unadjusted OHLC. The data are for personal research; check redistribution terms before publishing raw files. Verify missing trading sessions against the benchmark and exchange calendars in the next phase.
+Use the downloader only where your data access permits it. [Yahoo Finance prohibits redistribution](https://help.yahoo.com/kb/SLN2310.html). This checkpoint excludes raw data, backups, daily curves, signals and trade ledgers. The downloader uses yfinance daily history with corporate actions and auto-adjustment disabled from 1 January 2021 through 31 December 2025. It skips existing files. The two backtests generate the local files needed for replay tests and the dashboard, and refresh the working copies of the summaries. Compare these with the tagged summaries if the vendor revises history.
 
-## PEG data
+The dashboard reads results/research/volume for 2022–24 development and 2025 validation. It uses the local daily prices for historical candles. Full replay requires the original sorted CSV snapshot in data/raw for TCS.NS, RELIANCE.NS, LT.NS, TITAN.NS, SUNPHARMA.NS and NSEI, including 2021 warm-up. Raw files are excluded from Git. Preserve the local snapshot and backups. A fresh vendor download may change historical adjustments. Check redistribution rights before publication.
 
-`data/fundamentals/eps.csv` is a header-only template, not fake data. Collect consolidated quarterly diluted EPS, quarter-end date, original filing publication date, reporting scope, and source URL from official NSE filings. Preserve revisions separately; only use information available before the decision time. As a conservative rule use filings starting on the next trading session after publication. Eight consecutive quarterly EPS observations are required for trailing PEG. For the 2022 start, collect EPS from 2020 onward (and earlier if needed). Align split/bonus share basis as of the signal date. Non-positive trailing EPS or growth makes PEG unavailable; don't substitute today's PEG. If reliable EPS coverage cannot be obtained, switch to volume confirmation before inspecting holdout results.
+## Architecture
 
-## Split
+download_data.py validates OHLCV. engine.py constructs signals and simulates positions, stops, dividends and fees. optimize.py produced the development grid. run_backtest.py verifies the selected configuration against results/research/candidate.json and writes equity, trades, signals and diagnostics. dashboard.py displays historical decisions and portfolio results. No broker connection or live advice.
 
-2021 warm-up; 2022–2024 development; 2025 validation; 2026 final holdout. Do not evaluate the holdout until the strategy and costs are frozen. `config.json` contains initial hypotheses.
+The final holdout remains sealed pending explicit approval. No deployment or push is authorized.
 
-## Next phase
+## Backtesting methodology
 
-Implement five bounded factor scores, then a portfolio simulator with next-session execution, cost model, risk controls, ablation and benchmark. Keep a fixed universe and document selection/survivorship bias, missing data and corporate action treatment. No backtest results have been produced yet.
+The 2021 warm-up feeds a 2022–24 development grid of 112 configurations. Selection combines the candidate Sharpe with the median and weakest nearby Sharpes. Validation uses 2025 with unchanged parameters. Each window starts flat with ₹100,000, trades whole shares at the next open, and liquidates at the last close. Costs are 0.20% per side. A two-ATR trailing stop, 1% planned risk per trade, 20% position cap, 5% monthly loss trigger and 10% portfolio drawdown trigger constrain exposure.
+
+## Historical results
+
+| Window | Net return | Nifty 50 price return | Max drawdown | Annualized Sharpe | Trades |
+|---|---:|---:|---:|---:|---:|
+| Development 2022–24 | 18.80% | 34.15% | −6.07% | 1.112 | 75 |
+| Validation 2025 | 1.34% | 10.05% | −3.06% | 0.340 | 24 |
+
+## Limitations
+
+The strategy lagged Nifty in both periods. The price index excludes dividends while the strategy credits them on ex-date. The fixed universe can introduce survivorship bias. Parameter search increases overfitting risk. Only 24 validation trades closed, and raising costs to 0.40% per side turned validation negative. Daily bars cannot guarantee fills or prevent gap losses. These historical simulations do not predict future returns.

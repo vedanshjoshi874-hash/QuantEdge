@@ -1,0 +1,12 @@
+{
+  "buy": 25,
+  "sell": 0,
+  "weights": {
+    "trend": 0.1,
+    "momentum": 0.2,
+    "volume": 0.2,
+    "volatility": 0.2,
+    "resilience": 0.3
+  },
+  "cost": 0.002
+}
