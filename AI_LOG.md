@@ -47,3 +47,9 @@ The owner approved the unchanged strategy and accepted the unresolved Reliance e
 ## v0.2.1-strategy-frozen
 
 The original AI-generated fake provider missed the real timezone and timestamp resolution. Codex reproduced Claude's finding on the old implementation, applied the proposed index-type correction and added positive and negative regression cases. Numerical tolerances were unchanged. Only the holdout.py manifest entry changed. No optimization or real holdout access occurred.
+
+## Approved one-time evaluation · 27 December 2026
+
+Codex checked clean HEAD 776436080858833d71a7bff970df6572e711aedd, nine manifest files and 49 pins. The frozen download and read-only reconciliation passed without relaxed checks. The official evaluate command ran once. The yfinance raise_errors deprecation warning required no intervention. Final return −3.54%, below both benchmarks.
+
+After the result was recorded, the owner-requested diagnostic comparison used five remove-one experiments and four alternate fee assumptions from the existing research protocol in a separate local folder. The 20 bps and all-five references were read from the official output. These diagnostics were outside the frozen evaluation and must not be represented as additional independent tests. No ranking, retuning or strategy changes. Codex generated the final report and read-only comparison page and verified historical ledger reconciliation, hashes, dashboard and tests. The Reliance corporate-action bias remains unresolved. Nothing was pushed.

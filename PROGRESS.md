@@ -41,3 +41,9 @@ The owner approved the unchanged strategy and accepted the unresolved Reliance e
 ## v0.2.1-strategy-frozen
 
 Reproduced the two precision failures on v0.2.0-strategy-frozen and fixed historical reconciliation. Local tests passed 27/27, including both historical replays. With no local market files, 25 passed and the two replay tests skipped. Synthetic download, reconciliation and evaluation passed. All nine checksums and 49 dependency pins verified. The exact new commit still requires approval before real holdout access.
+
+## Official holdout completed · 27 December 2026
+
+Approved revision 776436080858833d71a7bff970df6572e711aedd ran exactly once for 1 January through 24 December 2026 after clean-tree, snapshot and reconciliation checks. Net −3.54%, final ₹96,464.24, maximum drawdown −4.52%, 25 closed trades, no recorded risk halts. The holdout has now been observed. Do not rerun or optimize on it.
+
+FINAL_HOLDOUT_REPORT.md includes the official results, unresolved Reliance limitation and separate post-run diagnostics. Verified all six data hashes and four output hashes. All 27 tests passed. The existing dashboard displays Final holdout, and the new Official holdout page compares periods. No GitHub push. Pending owner review.
