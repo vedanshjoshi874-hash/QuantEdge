@@ -53,3 +53,11 @@ The original AI-generated fake provider missed the real timezone and timestamp r
 Codex checked clean HEAD 776436080858833d71a7bff970df6572e711aedd, nine manifest files and 49 pins. The frozen download and read-only reconciliation passed without relaxed checks. The official evaluate command ran once. The yfinance raise_errors deprecation warning required no intervention. Final return −3.54%, below both benchmarks.
 
 After the result was recorded, the owner-requested diagnostic comparison used five remove-one experiments and four alternate fee assumptions from the existing research protocol in a separate local folder. The 20 bps and all-five references were read from the official output. These diagnostics were outside the frozen evaluation and must not be represented as additional independent tests. No ranking, retuning or strategy changes. Codex generated the final report and read-only comparison page and verified historical ledger reconciliation, hashes, dashboard and tests. The Reliance corporate-action bias remains unresolved. Nothing was pushed.
+
+## Accepted evaluation and aggregate release
+
+Claude's independent review identified the date-boundary and reproducibility risks, ambiguous queued exits, incomplete benchmark comparisons and a provider timestamp precision mismatch. The corrections isolated the holdout, checked the frozen revision and historical data, preserved exit causes, measured exposure and added a cost-aware equal-weight basket. The provider fixture now reproduces second-resolution Asia/Kolkata timestamps. Only index type comparison was relaxed. Date and value checks retained their tolerances.
+
+The team rejected PEG without verified earnings vintages, a speculative JFSL entitlement credit, frequency matching that would change trading decisions, and any further tuning after validation or holdout. The unresolved Reliance corporate-action bias remains disclosed. The official loss of 3.54% and underperformance against both benchmarks were accepted without strategy changes. Zero-cost diagnostics still lost 2.26%. The removal experiments do not establish causal effects.
+
+Codex verified the signed-off figures from existing curves, ledgers, summaries and hashes, derived monthly returns from saved levels and prepared an aggregate-only release. No official simulation or alternative experiment was repeated.

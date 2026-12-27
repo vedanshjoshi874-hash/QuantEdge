@@ -47,3 +47,9 @@ Reproduced the two precision failures on v0.2.0-strategy-frozen and fixed histor
 Approved revision 776436080858833d71a7bff970df6572e711aedd ran exactly once for 1 January through 24 December 2026 after clean-tree, snapshot and reconciliation checks. Net −3.54%, final ₹96,464.24, maximum drawdown −4.52%, 25 closed trades, no recorded risk halts. The holdout has now been observed. Do not rerun or optimize on it.
 
 FINAL_HOLDOUT_REPORT.md includes the official results, unresolved Reliance limitation and separate post-run diagnostics. Verified all six data hashes and four output hashes. All 27 tests passed. The existing dashboard displays Final holdout, and the new Official holdout page compares periods. No GitHub push. Pending owner review.
+
+## Accepted final research release
+
+The owner accepted the 2026 result. The portfolio ended at ₹96,464.24 (−3.54%). Preserve the frozen strategy and do not reuse the observed holdout for tuning. The published v0.3.0-holdout checkpoint already contains the official report and metadata. This follow-up adds aggregate monthly returns, existing post-run diagnostics and the three-window README comparison.
+
+All 27 local tests passed. Verified 60 monthly returns, 124 trades, six input hashes, four official output hashes and all nine frozen manifest entries. The diagnostic CSVs were checked against the report and their saved baseline references. No rerun of the official evaluation. Keep vendor inputs, backups, daily series and ledgers private.

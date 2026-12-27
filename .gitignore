@@ -60,3 +60,10 @@ PROJECT_CONTEXT.md
 /results/holdout/*
 !/results/holdout/metrics.json
 !/results/holdout/complete.json
+
+# Accepted aggregate reports only
+!/results/holdout/monthly.csv
+!/results/post_holdout_diagnostics/
+/results/post_holdout_diagnostics/*
+!/results/post_holdout_diagnostics/ablation.csv
+!/results/post_holdout_diagnostics/costs.csv
