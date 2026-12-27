@@ -1,4 +1,13 @@
 {
+  "sharpe_rf6": 0.03599336410018962,
+  "avg_cash": 0.6854524562785196,
+  "avg_invested": 0.3145475437214804,
+  "time_in_market": 0.7523680649526387,
+  "benchmark_sharpe": 0.7836608258629968,
+  "benchmark_sharpe_rf6": 0.36882378531471116,
+  "equal_weight_sharpe": 1.0832961682874669,
+  "equal_weight_sharpe_rf6": 0.6682558928644373,
+  "equal_weight_return": 0.5174531725354004,
   "net_return": 0.18803410253054964,
   "cagr": 0.0592676907861549,
   "max_drawdown": -0.060685047358550404,

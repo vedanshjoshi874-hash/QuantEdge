@@ -4,15 +4,12 @@ import pandas as pd
 from engine import *
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--mode',choices=['volume'],default='volume'); p.add_argument('--period',choices=['development','validation','test'],default='development'); p.add_argument('--ablation',action='store_true'); p.add_argument('--cost',type=float,default=None); p.add_argument('--confirm-frozen',action='store_true'); a=p.parse_args()
-    if a.period=='test' and not a.confirm_frozen: p.error('Freeze strategy and record a Git commit before using --confirm-frozen on the holdout.')
+    p=argparse.ArgumentParser(); p.add_argument('--mode',choices=['volume'],default='volume'); p.add_argument('--period',choices=['development','validation'],default='development'); p.add_argument('--ablation',action='store_true'); p.add_argument('--cost',type=float,default=None); a=p.parse_args()
     cfg=json.loads((ROOT/'config.json').read_text())
     start,end=cfg[a.period]
     out=ROOT/'results/research'
     spec=json.loads((out/'candidate.json').read_text())
-    if a.period=='test' and (a.cost is not None or a.ablation):
-        p.error('Holdout requires unchanged candidate')
-    if a.period!='test' and end>'2025-12-31':
+    if end>'2025-12-31':
         p.error('Invalid research window')
     cost=spec['cost'] if a.cost is None else a.cost
     if not 0<=cost<.05: p.error('Invalid per-side cost')
@@ -33,11 +30,15 @@ def main():
     report.update(mode=a.mode,period=a.period,cost_per_side=cost,weights=weights,
                   buy=spec['buy'],sell=spec['sell'])
     for freq,name in [('Y','annual'),('M','monthly')]:
-        levels=eq[['equity','benchmark']].groupby(eq.index.to_period(freq)).last()
+        levels=eq[['equity','benchmark','equal_weight']].groupby(eq.index.to_period(freq)).last()
         returns=levels/levels.shift(fill_value=initial)-1
         returns['excess']=returns.equity-returns.benchmark
         returns.to_csv(out/f'{name}.csv')
     eq.to_csv(out/'equity.csv'); tr.to_csv(out/'trades.csv',index=False); signals.to_csv(out/'signals.csv',index=False); (out/'metrics.json').write_text(json.dumps(report,indent=2,allow_nan=False))
+    if a.period=='development' and a.cost is None:
+        dispersion=signals[list(weights)].std().rename('raw_sd').to_frame()
+        dispersion['weighted_sd']=dispersion.raw_sd*pd.Series(weights)
+        dispersion.to_csv(out/'dispersion.csv',index_label='factor')
     if a.ablation:
         rows=[dict(experiment='all five',**report)]
         for k in weights:

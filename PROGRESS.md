@@ -25,3 +25,14 @@ Streamlit AppTest passed for both periods with nine charts each. pip check found
 ## Pre-holdout checkpoint preparation
 
 Reviewed the public file list and documented local data preparation. All 13 tests passed before packaging. Raw data and detailed outputs stay local. Holdout, deployment and push remain pending separate approval.
+
+## Independent review implementation
+
+- Added isolated snapshot and gated evaluation, version pins, provenance, complete-run checks, exit explanations, equal-weight benchmark, exposure, assumed-rate sensitivity, factor dispersion and dashboard fallbacks.
+- Replayed development and diagnostic validation with unchanged parameters. All 988 equity rows and 99 trades reconciled financially. Local tests passed 22/22. Data-free copy passed 20 with two explicit historical skips. Synthetic CLI rehearsal and dashboard rendering passed.
+- Remaining decisions include the Reliance entitlement limitation, reviewed clean freeze commit and explicit approval. An approved download must later pass calendar, history and integrity checks. No actual holdout, optimization, tag or push. See PRE_HOLDOUT_REVIEW.md.
+
+
+## v0.2.0 strategy freeze
+
+The owner approved the unchanged strategy and accepted the unresolved Reliance entitlement bias for this hackathon. Keep that caveat in the final research report. The window is 1 January through 24 December 2026 inclusive. The expected final session is 24 December and the exclusive vendor end is 25 December. Added read-only reconciliation and checked date enforcement using synthetic data. All 22 tests passed, including both historical replay tests. Nine manifest entries and 49 dependency pins verified. No official snapshot or performance evaluation. Separate approval of the full commit hash is pending.

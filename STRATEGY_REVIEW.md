@@ -1,6 +1,6 @@
 # QuantEdge strategy review · 27 December 2026
 
-**Decision pending.** Keep the five-factor candidate for review. It improved both historical windows but lagged Nifty every year. Validation produced only 1.34% net, with a 3.06% drawdown. The evidence supports a more active strategy than the baseline, with limited evidence of persistent excess return. No 2026 market outcomes were used. No holdout was run.
+**Strategy approved for the hackathon.** The owner still needs to approve the frozen commit hash for holdout access. It improved both historical windows but lagged Nifty every year. Validation produced only 1.34% net, with a 3.06% drawdown. The evidence supports a more active strategy than the baseline, with limited evidence of persistent excess return. No 2026 market outcomes were used. No holdout was run.
 
 ## Trading rules and weights
 
@@ -117,9 +117,29 @@ The audit found no demonstrated future-price dependency in the factor formulas. 
 - The universe of TCS, Reliance, L&T, Titan and Sun Pharma is fixed and subject to selection and survivorship bias. No independent exchange calendar, dividend or split reconciliation was completed. Adjusted share units and immediate dividend availability on ex-date are assumptions.
 - Daily bars cannot establish actual intraday fills. Opening-price sizing assumes execution at that same open. Gaps and delayed liquidation can exceed loss limits. Liquidity, detailed taxes and variable spreads are unmodeled. Cash earns zero.
 - Only 24 validation trades and one validation month above the target provide limited support. Prior validation artifacts existed. Multiple comparisons, correlated neighbors, subjective cutoffs and no walk-forward replication limit confidence. No validation-based reranking was performed.
-- The cutoff assumes sorted ISO dates. The manifest covers code, configuration and candidate, excluding raw data and package versions. A versioned freeze is pending. The dashboard reads the reviewed development and validation results.
+- The cutoff assumes sorted ISO dates. The manifest covers code, configuration and candidate, including the pinned requirements file and excluding vendor data. The dashboard reads the reviewed development and validation results.
 - Explicit approval is required before any final holdout evaluation. No deployment or GitHub push.
 
 ## Evidence
 
 See [methodology](RESEARCH.md), [candidate](results/research/candidate.json), [full grid](results/research/grid.csv), [development](results/research/volume/development/), [validation](results/research/volume/validation/), legacy comparisons above (original files kept locally) and [checksums](results/research/manifest.sha256).
+
+## Independent review addendum
+
+The [pre-holdout review](PRE_HOLDOUT_REVIEW.md) supersedes the earlier test count and adds benchmark comparisons without changing the selection. Historical 2026 data was previously downloaded and checked for date alignment only. No optimization or performance evaluation used it. The 2025 period is diagnostic validation. Correlated neighboring configurations may overstate robustness. Remove-one ablation cannot establish causal contributions.
+
+| Development score | Raw SD | Weighted SD |
+|---|---:|---:|
+| Trend | 43.31 | 4.33 |
+| Momentum | 31.98 | 6.40 |
+| Volume confirmation | 26.05 | 5.21 |
+| Volatility | 64.54 | 12.91 |
+| Relative Market Resilience | 29.44 | 8.83 |
+
+Weight alone does not measure statistical influence. Dispersion, covariance, score crossings and exposure all matter. Resilience can favor low-beta stocks. Equal-weight buy-and-hold returned 51.75% and 7.74%, beating the strategy in both windows. Both series share a [demerger limitation](RESEARCH.md#reliance-and-jio-financial-services). Daily-bar fills, stock selection bias and high sensitivity to costs remain relevant.
+
+## Strategy freeze
+
+The approved evaluation window runs from **2026-01-01 through 2026-12-24 inclusive**. The expected last trading session is 2026-12-24. Yahoo's exclusive end is 2026-12-25. [NSE/CMTR/71775, item 15](https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf) lists 25 December as a holiday. The previously documented 15 January holiday correction remains in effect.
+
+**Unresolved corporate-action bias.** Both the strategy and equal-weight basket held Reliance across the July 2023 JFSL demerger. Vendor rebasing prevents reliable reconciliation of the separate entitlement. The size and direction of the residual return bias are unknown. The owner accepted this limitation for the hackathon. It must remain visible in the final research report. No speculative adjustment was applied.

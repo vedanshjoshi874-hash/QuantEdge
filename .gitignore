@@ -55,3 +55,8 @@ PROJECT_CONTEXT.md
 !/results/research/volume/*/costs.csv
 !/results/research/volume/*/annual.csv
 !/results/research/volume/*/monthly.csv
+!/results/research/volume/development/dispersion.csv
+!/results/holdout/
+/results/holdout/*
+!/results/holdout/metrics.json
+!/results/holdout/complete.json

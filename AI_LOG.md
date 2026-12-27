@@ -31,3 +31,14 @@ PEG is excluded for this hackathon. Reliable point-in-time earnings vintages and
 ## Public checkpoint preparation
 
 Reviewed Yahoo Finance redistribution guidance. Excluded vendor data, backups and detailed daily or execution records. Documented local reproduction and restricted the downloader to pre-holdout dates without overwriting snapshots. No trading parameters changed. No holdout evaluation.
+
+## Claude review follow-up · 27 December 2026
+
+Codex implemented the independent review corrections, using the supplied findings. Historical 2026 data had previously been downloaded for date checks only. No 2026 market outcomes were examined for this task, optimized on or evaluated. Synthetic fixtures exercised both commands without network data. Replayed the unchanged candidate and its existing diagnostics. All 988 prior equity rows matched exactly.
+
+Earlier AI work mislabeled month-end risk exits and assumed local artifacts existed. It overstated the independence of neighboring configurations. Corrected these issues and documented previous runner errors in INDEPENDENT_AUDIT.md. Rejected PEG, further tuning, artificial frequency matching and speculative JFSL cash adjustments. The vendor adjustment remains unreconciled. Official holdout, Git publication and freeze tag remain unperformed.
+
+
+## v0.2.0 strategy freeze
+
+The owner approved the unchanged strategy and accepted the unresolved Reliance entitlement bias for this hackathon. Keep that caveat in the final research report. The window is 1 January through 24 December 2026 inclusive. The expected final session is 24 December and the exclusive vendor end is 25 December. Added read-only reconciliation and checked date enforcement using synthetic data. All 22 tests passed, including both historical replay tests. Nine manifest entries and 49 dependency pins verified. No official snapshot or performance evaluation. Separate approval of the full commit hash is pending.

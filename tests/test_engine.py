@@ -48,22 +48,6 @@ def test_factor_bounds_and_zero_volume():
     assert scores[list(BASE)].abs().max().dropna().le(100).all()
 
 
-def test_research_window_and_accounting():
-    import engine,json
-    cfg=json.loads((engine.ROOT/'config.json').read_text())
-    data=engine.load_prices(cfg)
-    assert all(f.index.max().year==2024 for f in data.values())
-    feats=engine.prepare(data,cfg,'volume')
-    args=(data,feats,cfg,*cfg['development'])
-    eq,t,_=simulate(*args,buy=30,sell=0)
-    quiet,_,_=simulate(*args,buy=30,sell=0,log_signals=False)
-    pd.testing.assert_frame_equal(eq,quiet)
-    assert np.isclose(eq.equity.iloc[-1]-cfg['initial_capital'],t.pnl.sum())
-    assert eq.cash.min()>=0
-    b=data[cfg['benchmark']].Close.loc[eq.index]
-    assert np.allclose(eq.benchmark,cfg['initial_capital']*b/b.iloc[0])
-
-
 def test_reviewed_configuration():
     import engine, json
     spec=json.loads((engine.ROOT/'results/research/candidate.json').read_text())
@@ -82,16 +66,3 @@ def test_threshold_boundaries():
     assert s.decision.tolist()[:4]==['STAY OUT','BUY','HOLD','SELL']
     assert t.entry_date.tolist()==[f.index[2]]
     assert t.exit_date.tolist()==[f.index[4]]
-
-
-def test_saved_candidate_replay():
-    import engine
-    for period in ['development','validation']:
-        cfg=engine.STRATEGY
-        start,end=cfg[period]
-        data=engine.load_prices(cfg,end)
-        eq,t,_=simulate(data,engine.prepare(data,cfg),cfg,start,end)
-        path=engine.ROOT/'results/research/volume'/period
-        expected=pd.read_csv(path/'equity.csv',index_col='date',parse_dates=True)
-        pd.testing.assert_frame_equal(eq,expected,check_freq=False)
-        assert np.allclose(t.pnl,pd.read_csv(path/'trades.csv').pnl)
