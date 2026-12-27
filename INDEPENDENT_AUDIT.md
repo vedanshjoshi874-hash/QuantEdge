@@ -1,6 +1,6 @@
 # Independent review follow-up
 
-Scope is the Claude findings relayed by the project owner. Severities are our implementation assessment. Reference checkpoint d1b5f88. The audit precedes the approved v0.2.0 strategy freeze. No additional optimization or official evaluation occurred.
+Scope is the Claude findings relayed by the project owner. Severities are our implementation assessment. Reference checkpoint d1b5f88. The original audit preceded v0.2.0-strategy-frozen. The reconciliation patch is v0.2.1-strategy-frozen. No additional optimization or official evaluation occurred.
 
 | Finding | Severity | Decision and implementation | Verification |
 |---|---|---|---|
@@ -14,10 +14,17 @@ Scope is the Claude findings relayed by the project owner. Severities are our im
 | Weight versus influence, defensive bias | Medium | Measure raw and weighted dispersion. Document covariance and low-beta bias. | 3,695 complete development scores per factor. Volatility has the largest weighted standard deviation. |
 | Overlapping neighbors, noncausal ablation and reused validation | High | Keep original diagnostics and label 2025 diagnostic. Do not tune turnover or rerank on validation. | Original grid, diagnostic returns and strategy parameters preserved. Frequency matching deferred because it changes the experiment. |
 | Dashboard assumes private artifacts and hardcodes thresholds | Medium | Show aggregate results plus setup guidance on fresh clones. Use saved thresholds. Add exposure and basket displays. Require verified completion metadata before offering holdout. | AppTest covered missing files, both historical windows and synthetic final selection. Tampered report rejected. |
-| Historical tests fail without private inputs | Medium | Isolate two replay tests with explicit availability skips. Pin installed versions. | Local 22 passed. Data-free 20 passed, two skipped. |
+| Historical tests fail without private inputs | Medium | Isolate two replay tests with explicit availability skips. Pin installed versions. | Local 27 passed. Data-free 25 passed, two skipped. |
 
 ## AI accountability
 
 Earlier AI code loaded data beyond the intended research boundary, ignored selected thresholds in the runner, conflated risk and score exits, and assumed detailed dashboard files were public. The first two were corrected before the checkpoint. The latter two are corrected here. Earlier confidence in neighborhood stability exceeded the evidence from correlated runs. The old Sharpe used a zero hurdle without showing sensitivity to cash opportunity cost.
 
 The team rejected the earlier PEG proposal, further validation-driven tuning and any unverified demerger credit. The initial synthetic trailing-stop test allowed an unintended repeat entry and the first duplicate-download assertion used the wrong directory. Both fixtures were corrected without altering trading rules. The independent review is a source of questions. The checks above describe what was actually verified.
+
+
+## Critical reconciliation defect · v0.2.1-strategy-frozen
+
+Claude identified a false historical-revision error. The earlier fixture omitted the provider's timezone and second precision. With synthetic Asia/Kolkata timestamps at second resolution and CSV timestamps at microsecond resolution, the previous code failed both the download rehearsal and the direct equal-history test. Four negative controls passed before the fix.
+
+Only the index type check was disabled in the existing comparison. Index labels and row counts remain checked, with absolute and relative numerical tolerances unchanged at 1e-10. Both positive cases now pass. A shifted date, missing session, close changed by 0.000001 and changed dividend each still trigger rejection. The existing volume revision test also passes. Download, reconciliation and evaluation used synthetic holdout data only.

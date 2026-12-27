@@ -33,6 +33,11 @@ Reviewed the public file list and documented local data preparation. All 13 test
 - Remaining decisions include the Reliance entitlement limitation, reviewed clean freeze commit and explicit approval. An approved download must later pass calendar, history and integrity checks. No actual holdout, optimization, tag or push. See PRE_HOLDOUT_REVIEW.md.
 
 
-## v0.2.0 strategy freeze
+## v0.2.0-strategy-frozen checkpoint
 
 The owner approved the unchanged strategy and accepted the unresolved Reliance entitlement bias for this hackathon. Keep that caveat in the final research report. The window is 1 January through 24 December 2026 inclusive. The expected final session is 24 December and the exclusive vendor end is 25 December. Added read-only reconciliation and checked date enforcement using synthetic data. All 22 tests passed, including both historical replay tests. Nine manifest entries and 49 dependency pins verified. No official snapshot or performance evaluation. Separate approval of the full commit hash is pending.
+
+
+## v0.2.1-strategy-frozen
+
+Reproduced the two precision failures on v0.2.0-strategy-frozen and fixed historical reconciliation. Local tests passed 27/27, including both historical replays. With no local market files, 25 passed and the two replay tests skipped. Synthetic download, reconciliation and evaluation passed. All nine checksums and 49 dependency pins verified. The exact new commit still requires approval before real holdout access.

@@ -45,7 +45,9 @@ class Ticker:
         self.symbol=symbol
     def history(self,start,end,**kwargs):
         assert end=='2026-12-25'
-        return synthetic(self.symbol,start,end)
+        f = synthetic(self.symbol, start, end)
+        f.index = f.index.as_unit('s').tz_localize('Asia/Kolkata')
+        return f
 """)
     command(root,'git','init','-q')
     command(root,'git','add','.')
@@ -138,3 +140,30 @@ def test_checksum_mismatch(tmp_path,monkeypatch):
     monkeypatch.setattr(holdout,'git',lambda *args:'abc' if args[0]=='rev-parse' else '')
     with pytest.raises(ValueError,match='checksums'):
         holdout.verify_freeze('abc')
+
+
+@pytest.mark.parametrize('change', ['none', 'date', 'missing', 'price', 'dividend'])
+def test_history_precision_and_revisions(monkeypatch, change):
+    dates = pd.date_range('2025-12-29', periods=3, name='Date', unit='us')
+    old = pd.DataFrame(dict(Open=100., High=101., Low=99., Close=100., Volume=10.,
+                            Dividends=0., **{'Stock Splits': 0.}), index=dates)
+    cfg = dict(benchmark='B', download_start='2025-12-29',
+               validation=['2025-01-01', '2025-12-31'])
+    monkeypatch.setattr(holdout.engine, 'load_prices', lambda *args: {'B': old})
+    fresh = old.copy()
+    fresh.index = dates.as_unit('s').tz_localize('Asia/Kolkata')
+    fresh = holdout.normalize(fresh, '2025-12-29', '2025-12-31')
+    assert fresh.index.unit == 's' and old.index.unit == 'us'
+    if change == 'none':
+        holdout.check_history({'B': fresh}, cfg, '2025-12-31')
+        return
+    if change == 'date':
+        fresh = fresh.rename(index={dates[0]: pd.Timestamp('2025-12-28')})
+    elif change == 'missing':
+        fresh = fresh.drop(dates[1])
+    elif change == 'price':
+        fresh.loc[dates[1], 'Close'] += 0.000001
+    else:
+        fresh.loc[dates[1], 'Dividends'] = 1.
+    with pytest.raises(ValueError, match='historical revision'):
+        holdout.check_history({'B': fresh}, cfg, '2025-12-31')

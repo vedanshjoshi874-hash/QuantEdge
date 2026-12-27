@@ -90,8 +90,15 @@ def check_history(data, cfg, last):
         if old.index[0] > pd.Timestamp(cfg['download_start']) + pd.Timedelta(days=14):
             raise ValueError('Incomplete warm-up')
         try:
-            pd.testing.assert_frame_equal(old, f.loc[:cfg['validation'][1],FIELDS],
-                check_dtype=False, check_freq=False, rtol=1e-10, atol=1e-10)
+            pd.testing.assert_frame_equal(
+                old,
+                f.loc[:cfg['validation'][1], FIELDS],
+                check_dtype=False,
+                check_freq=False,
+                check_index_type=False,
+                rtol=1e-10,
+                atol=1e-10
+            )
         except AssertionError:
             raise ValueError(f'{symbol} historical revision. Reconcile before evaluation.') from None
 

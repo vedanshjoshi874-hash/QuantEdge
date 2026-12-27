@@ -1,6 +1,6 @@
 # QuantEdge pre-holdout review · 27 December 2026
 
-**Strategy approved for v0.2.0-strategy-frozen.** The exact frozen commit requires separate owner approval before any real download or evaluation. The holdout remains sealed.
+**Approved strategy unchanged. Current infrastructure checkpoint is v0.2.1-strategy-frozen.** The exact frozen commit requires separate owner approval before any real download or evaluation. The holdout remains sealed.
 
 The approved evaluation window runs from **2026-01-01 through 2026-12-24 inclusive**. The expected last trading session is 2026-12-24. Yahoo's exclusive end is 2026-12-25. [NSE/CMTR/71775, item 15](https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf) lists 25 December as a holiday. The previously documented 15 January holiday correction remains in effect.
 
@@ -34,8 +34,8 @@ The 6% annual hurdle is a sensitivity assumption. It is not a verified historica
 
 ## Verification record
 
-- Local Python environment, pytest -q -rs, 22 passed in 42.33 seconds including both historical replay tests.
-- Data-free copy of public files using the same environment, 20 passed and two explicitly skipped in 26.01 seconds. A clean dependency install was not tested.
+- Local Python environment, pytest -q -rs, 27 passed in 44.00 seconds including both historical replay tests.
+- Data-free copy of public files using the same environment, 25 passed and two explicitly skipped in 35.33 seconds. A clean dependency install was not tested.
 - Nine manifest entries verified. Exact Python package versions pinned. The dashboard rendered nine charts per historical window in Streamlit AppTest. Missing-file guidance and synthetic final window passed.
 - Synthetic download, read-only reconciliation and evaluation used an isolated Git fixture, generated weekday bars, a fake provider and the approved cutoff and terminal date. The flat series yielded zero strategy return. Tests checked cutoff, history drift, calendar filtering, clean tree, checksums, duplicate protection, incomplete output and corruption. No actual vendor connection was exercised. A synthetic trading calendar does not establish the real last session.
 - No additional optimization or frequency-matched threshold search. No new market outcomes from 2026. Previously downloaded 2026 history was used for alignment checks only, never performance evaluation or selection.

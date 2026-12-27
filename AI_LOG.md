@@ -39,6 +39,11 @@ Codex implemented the independent review corrections, using the supplied finding
 Earlier AI work mislabeled month-end risk exits and assumed local artifacts existed. It overstated the independence of neighboring configurations. Corrected these issues and documented previous runner errors in INDEPENDENT_AUDIT.md. Rejected PEG, further tuning, artificial frequency matching and speculative JFSL cash adjustments. The vendor adjustment remains unreconciled. Official holdout, Git publication and freeze tag remain unperformed.
 
 
-## v0.2.0 strategy freeze
+## v0.2.0-strategy-frozen checkpoint
 
 The owner approved the unchanged strategy and accepted the unresolved Reliance entitlement bias for this hackathon. Keep that caveat in the final research report. The window is 1 January through 24 December 2026 inclusive. The expected final session is 24 December and the exclusive vendor end is 25 December. Added read-only reconciliation and checked date enforcement using synthetic data. All 22 tests passed, including both historical replay tests. Nine manifest entries and 49 dependency pins verified. No official snapshot or performance evaluation. Separate approval of the full commit hash is pending.
+
+
+## v0.2.1-strategy-frozen
+
+The original AI-generated fake provider missed the real timezone and timestamp resolution. Codex reproduced Claude's finding on the old implementation, applied the proposed index-type correction and added positive and negative regression cases. Numerical tolerances were unchanged. Only the holdout.py manifest entry changed. No optimization or real holdout access occurred.
