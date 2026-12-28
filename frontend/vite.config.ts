@@ -19,7 +19,7 @@ export default defineConfig(({ mode, command }) => {
                 if (
                   req.method !== "GET" ||
                   req.socket.remoteAddress !== "127.0.0.1" ||
-                  !/^\/(development|validation|retrospective)-[ABCD]\d{2}\.json$/.test(
+                  !/^\/(development|validation|retrospective)-(?:V1|[ABCD]\d{2})\.json$/.test(
                     path,
                   ) ||
                   !/^127\.0\.0\.1:\d+$/.test(req.headers.host ?? "") ||

@@ -15,3 +15,19 @@ Branch research/v2 started at 3513f41. All nine V1 checksums passed. V2_RESEARCH
 - Python suite passed 42 tests in 75.49 seconds. All 93 strategy-window records and both reference series compounded to reported totals. Public artifact field checks passed. Production TypeScript and Vite build passed.
 - Chrome automation passed five workspaces in public and private modes at 1440×930 and 390×930. Fixed crowded mobile navigation after visual inspection. Mobile checks used emulation. No physical-device test or external deployment.
 - Experimental Git checkpoint v2.0.0-experimental on research/v2. V1 files and Streamlit deployment remain unchanged. Pending independent research review and genuinely future observations before any performance claim. Granular data must remain local.
+
+## Portfolio construction batch 2
+
+No prior batch 2 implementation or results were found at f1d5c13. Wrote and hashed V2_PORTFOLIO_PROTOCOL.md before implementation. Ran only P01–P22. V1 and B07 were compared using saved histories. The development lock picked P02 before the retrospective windows. P02 earned 15.12% with 19.14% average investment. Seventeen core portfolios hit the permanent drawdown halt during 2022. No candidate met the improvement rule. Retain B07 as a research comparator. See V2_PORTFOLIO_RESEARCH.md and v2/portfolio/results for all outcomes.
+
+47 tests passed in 72.59 seconds. Verified annual compounding, comparator metrics, lock integrity, allocation rules, timing, fees, dividend treatment, gap stops and halts. No frontend, frozen V1 or first-batch artifact changes. The observed later years cannot establish independent performance.
+
+## Official V1 React interface and research close
+
+Strategy optimization ended for this hackathon. V1 is the official default. Strategy Lab presents all 52 experimental configurations, benchmark differences, the 17 permanent core halts and limitations. Future risk-management ideas are explicitly untested. Added a read-only local V1 adapter, synchronized session controls, aggregate-only production safeguards and Vercel settings. Original React styling retained.
+
+Verification passed with 51 Python tests and all 40 browser workspace combinations, plus an isolated frontend-only build identical to the workspace build. See frontend/VERIFICATION.md and frontend/README.md. No V1 rerun, new optimization, commit, push or deployment. The hosted preview and physical-device testing remain unverified.
+
+## v2.1.0-research-complete
+
+Final release on research/v2. Includes the two study protocols, full results for all 52 experiments, V1 as the official default, the read-only local terminal adapter, public aggregate data and deployment instructions. The approved frontend build matches the isolated build byte for byte. All nine frozen manifest entries and four original holdout output hashes passed verification. The release leaves main and the Streamlit deployment untouched. Vercel hosting remains a separate step after release.

@@ -15,6 +15,7 @@ export type PrivateData = {
   series: Record<string, Signal[]>;
 };
 export type Report = {
+  portfolio: Record<string, Row[]>;
   lock: { overall: string; families: Record<string, string> };
   config: Row;
   rules: Record<string, Row>;

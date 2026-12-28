@@ -25,6 +25,14 @@ def export(private=False):
     for period in PERIODS:
         v1=Path('results/holdout' if period=='retrospective' else 'results/research/volume/'+period)
         summary[period]=records(pd.read_csv(v1/'monthly.csv'))
+    portfolio = ROOT/'portfolio/results'
+    summary['portfolio'] = {name: records(pd.read_csv(portfolio/(name+'.csv')))
+                            for name in ['grid', *PERIODS]}
+    official = json.loads(Path('results/research/candidate.json').read_text())
+    assert list(official['weights']) == list(FACTORS)
+    assert np.allclose(list(official['weights'].values()), np.array(CFG['weights']['static'])/100)
+    summary['rules']['V1'] = dict(id='V1', profile='static', entry=official['buy'],
+                                  sell=official['sell'], exit='score', slots=5, review=1, age=0)
     save(ROOT.parent/'frontend/public/research.json',summary)
     if not private:
         return

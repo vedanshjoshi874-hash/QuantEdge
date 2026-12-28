@@ -6,19 +6,21 @@
     "dev": "vite --host 127.0.0.1",
     "local": "vite --mode localdata --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node check-public.cjs",
+    "smoke": "node smoke.cjs"
   },
   "dependencies": {
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
     "lightweight-charts": "5.0.9",
-    "lucide-react": "0.542.0"
+    "lucide-react": "0.542.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
-    "typescript": "5.9.2",
-    "vite": "7.1.7",
+    "@types/node": "22.18.1",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",
-    "@types/node": "22.18.1"
+    "typescript": "5.9.2",
+    "vite": "7.1.7"
   }
 }

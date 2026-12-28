@@ -120,7 +120,7 @@ function Desk({
     [tab, change] = useState(1);
   const rows = Object.values(series).map((a) => a[i]),
     s = series[sym][i],
-    buy = s.action === "BUY";
+    buy = s.action === "BUY" && i < curve.length - 2;
   const bars = useMemo(() => series[sym].slice(0, i + 1), [data, sym, i]);
   const fills = useMemo(
     () => trades.filter((t) => t.symbol === sym),
@@ -202,7 +202,7 @@ function Desk({
             <b className="push">{money(s.Close)}</b>
             {ret(s.change)}
           </div>
-          <StockChart data={bars} trades={fills} dark={dark} />
+          <StockChart onSession={set} data={bars} trades={fills} dark={dark} />
         </section>
         <aside>
           <h3>
@@ -256,8 +256,10 @@ function Desk({
           </dl>
           <p>
             {buy
-              ? "Close estimate only. Next open, available cash and slot limits determine fills."
-              : "Orders follow the next open. Protective stops can execute intraday."}
+              ? "Standalone close estimate including fees. Cash and slots at the next open determine fills."
+              : s.action === "BUY"
+                ? "No entry at or beyond the final open."
+                : "Orders follow the next open. Protective stops can execute intraday."}
           </p>
         </aside>
       </div>
@@ -341,12 +343,176 @@ function monthly(r: Report, id: string, period: string) {
     };
   });
 }
+function HaltNote() {
+  return (
+    <>
+      <h3>Portfolio risk · development</h3>
+      <p>
+        17 of 18 core-satellite portfolios triggered the permanent 10% drawdown
+        halt during 2022. They stayed in cash through 2024 and missed the
+        recovery. Zero returns reflect the halt. Later windows restarted in
+        cash.
+      </p>
+      <p>
+        The 20% stock cap limits two-name targets to 40% and three-name targets
+        to 60%. Results depend on the order of losses, the fixed universe and
+        transaction costs. Future independent studies could test staged exposure
+        reductions and explicit re-entry criteria on new data. These changes
+        remain untested.
+      </p>
+    </>
+  );
+}
+
+function Lab({ r, period, list }: { r: Report; period: string; list: Row[] }) {
+  const [group, filter] = useState("All");
+  const p = r.portfolio;
+  const detail = new Map(p[period].map((x) => [x.id, x]));
+  const years = ["2022", "2023", "2024", "2025", "2026"];
+  const first: Row[] = list
+    .filter((x) => x.id !== "V1")
+    .map((x) => ({
+      ...x,
+      name: family[x.id[0]],
+      annual: r.annual.filter((y) => y.id === x.id).map((y) => y.equity),
+    }));
+  const second = p.grid.map((x) => ({
+    ...detail.get(x.id),
+    id: x.id,
+    name: [
+      x.core ? val(x.core * 100, 0) + "% core" : "Ranked",
+      "top " + x.count,
+      x.schedule === "F" ? "10 sessions" : "Monthly",
+      x.mode,
+    ].join(" · "),
+    annual: years.map(
+      (y) =>
+        p[
+          +y < 2025
+            ? "development"
+            : y === "2025"
+              ? "validation"
+              : "retrospective"
+        ].find((t) => t.id === x.id)![y],
+    ),
+  }));
+  const rows: Row[] = [...first, ...second].filter(
+    (x) => group === "All" || x.id[0] === group,
+  );
+  const ref = detail.get("V1")!;
+  const compare = (x: Row, annual: number[], name: string) => [
+    name,
+    ret(x.net),
+    ret(x.net - ref.net),
+    ret(x.net - detail.get("Nifty")!.net),
+    ret(x.net - detail.get("Basket")!.net),
+    pct(x.dd),
+    val(x.sharpe),
+    val(100 * x.invested) + "%",
+    ...annual.map(ret),
+    val(x.pf),
+    x.trades ?? "—",
+    val(detail.get(x.id)?.turnover),
+    money(detail.get(x.id)?.fees),
+    x.halt_days ?? "—",
+  ];
+  const columns = [
+    "Rule",
+    "Net",
+    "vs V1",
+    "vs Nifty",
+    "vs basket",
+    "Max DD",
+    "Sharpe",
+    "Invested",
+    ...years,
+    "PF",
+    "Trades",
+    "Turn ×",
+    "Fees",
+    "Halt days",
+  ];
+  return (
+    <>
+      <h3>Annual comparison · official V1 and benchmarks</h3>
+      <Table
+        cols={columns}
+        rows={["V1", "Nifty", "Basket"].map((k) =>
+          compare(
+            {
+              ...detail.get(k),
+              ...(k === "V1" ? list.find((x) => x.id === k) : {}),
+            },
+            years.map(
+              (y) =>
+                p[
+                  +y < 2025
+                    ? "development"
+                    : y === "2025"
+                      ? "validation"
+                      : "retrospective"
+                ].find((t) => t.id === k)![y],
+            ),
+            k === "V1"
+              ? "V1 · Official"
+              : k === "Nifty"
+                ? "Nifty 50"
+                : "Equal-weight basket",
+          ),
+        )}
+      />
+      <h3>
+        52 experimental configurations · {periods[period]}
+        <select
+          aria-label="Experiment family"
+          value={group}
+          onChange={(e) => filter(e.target.value)}
+        >
+          {Object.entries({
+            All: "All experiments",
+            A: "Adaptive",
+            B: "Rotation",
+            C: "Trend following",
+            D: "Hybrid",
+            P: "Portfolio construction",
+          }).map(([key, title]) => (
+            <option value={key} key={key}>
+              {title}
+            </option>
+          ))}
+        </select>
+      </h3>
+      <p>
+        Net and risk metrics follow the selected period. Annual columns stay
+        fixed. Differences are percentage points. Turnover includes purchases
+        and sales. A dash means the metric was unavailable. Portfolio
+        experiments have period and annual summaries only.
+      </p>
+      <div data-testid="experiments">
+        <Table
+          cols={columns}
+          rows={rows.map((x) => compare(x, x.annual, x.id + " · " + x.name))}
+        />
+      </div>
+      <HaltNote />
+    </>
+  );
+}
+
 function App({ r }: { r: Report }) {
   const [page, go] = useState(__PRIVATE__ ? 0 : 1),
     [dark, theme] = useState(localStorage.theme === "dark");
-  const [id, choose] = useState(r.lock.overall),
+  const [id, choose] = useState("V1"),
     [period, select] = useState("development");
   const [file, load] = useState<{ key: string; data?: PrivateData }>();
+  const windows: Record<string, string> =
+    id === "V1"
+      ? {
+          ...periods,
+          validation: "2025 · Diagnostic validation",
+          retrospective: "2026 · Official holdout",
+        }
+      : periods;
   const key = period + "-" + id;
   const d = file?.key === key ? file.data : undefined;
   useEffect(() => {
@@ -355,7 +521,24 @@ function App({ r }: { r: Report }) {
     fetch("./local/" + key + ".json")
       .then((a) => a.json())
       .then((data) => {
-        if (live && data.curve?.length) load({ key, data });
+        if (
+          !data.curve?.length ||
+          !Array.isArray(data.trades) ||
+          !Object.keys(names).every((symbol) => {
+            const rows = data.series?.[symbol];
+            return (
+              rows?.length === data.curve.length &&
+              rows.every(
+                (x: Row, i: number) =>
+                  x.date === data.curve[i].date &&
+                  x.symbol === symbol &&
+                  (!i || x.date > rows[i - 1].date),
+              )
+            );
+          })
+        )
+          throw Error("Misaligned local history");
+        if (live) load({ key, data });
       })
       .catch(() => {
         if (live) load({ key });
@@ -375,7 +558,7 @@ function App({ r }: { r: Report }) {
   };
   const months = (
     <>
-      <h3>Monthly returns · {periods[period]}</h3>
+      <h3>Monthly returns · {windows[period]}</h3>
       <Table
         cols={[
           "Rule",
@@ -437,15 +620,15 @@ function App({ r }: { r: Report }) {
         </button>
       </header>
       <div className="bar">
-        <b>Exploratory research</b>
+        <b>{id === "V1" ? "Official strategy" : "V2 · Experimental"}</b>
         <select
           aria-label="Strategy"
           value={id}
           onChange={(e) => choose(e.target.value)}
         >
-          {reps.slice(1).map((k) => (
+          {reps.map((k) => (
             <option key={k} value={k}>
-              {k} · {family[k[0]]}
+              {k} · {k === "V1" ? "Official" : family[k[0]]}
             </option>
           ))}
         </select>
@@ -454,7 +637,7 @@ function App({ r }: { r: Report }) {
           value={period}
           onChange={(e) => select(e.target.value)}
         >
-          {Object.entries(periods).map(([k, v]) => (
+          {Object.entries(windows).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>
@@ -570,10 +753,14 @@ function App({ r }: { r: Report }) {
       )}
       {page === 2 && (
         <section>
-          <h3>Development selections · {periods[period]}</h3>
+          <h3>
+            Official V1 and experimental representatives ·{" "}
+            {periods[period].split(" · ")[0]}
+          </h3>
           <p>
             Nifty 50 {pct(m.nifty)} · Equal weight {pct(m.basket)} · All V2
-            comparisons after 2024 are retrospective.
+            comparisons after 2024 are retrospective. Only V1 has an official
+            2026 holdout.
           </p>
           <Table
             cols={[
@@ -591,7 +778,9 @@ function App({ r }: { r: Report }) {
             rows={list
               .filter((x) => reps.includes(x.id))
               .map((x) => [
-                x.id + " · " + family[x.id[0]],
+                x.id === "V1"
+                  ? "V1 · Official"
+                  : x.id + " · " + family[x.id[0]],
                 ret(x.net),
                 ret(x.gap),
                 ret(x.net - x.basket),
@@ -604,38 +793,7 @@ function App({ r }: { r: Report }) {
               ])}
           />
           {months}
-          <h3>All rules · annual comparison</h3>
-          <Table
-            cols={[
-              "Rule",
-              "2022",
-              "2023",
-              "2024",
-              "2025*",
-              "2026*",
-              "Selected window",
-              "DD",
-              "Sharpe",
-              "PF",
-              "Trades",
-              "Invested",
-            ]}
-            rows={list.map((x) => [
-              x.id + " · " + family[x.id[0]],
-              ...r.annual
-                .filter((a) => a.id === x.id)
-                .map((a) => ret(a.equity)),
-              ret(x.net),
-              pct(x.dd),
-              val(x.sharpe),
-              val(x.pf),
-              x.trades,
-              pct(x.invested),
-            ])}
-          />
-          <p>
-            * Previously observed years. Periods reset capital independently.
-          </p>
+          <Lab r={r} period={period} list={list} />
         </section>
       )}
       {page === 3 && (
@@ -660,8 +818,9 @@ function App({ r }: { r: Report }) {
             {rule.slots} slots · review every {rule.review} session(s) ·
             rotation minimum {rule.age}. Initial stop 2 ATR, risk budget 1%,
             allocation cap 20%. B and D prioritise relative strength within
-            score bands. All four representatives exit at a score of zero or
-            lower. Adaptive exits tighten the trail to 1.5 ATR in bear regimes.
+            score bands. V1 and the four experimental representatives exit at a
+            score of zero or lower. Adaptive exits tighten the trail to 1.5 ATR
+            in bear regimes.
           </p>
           <p>
             EMA trend, RSI and rate of change, signed volume, inverse volatility
@@ -685,7 +844,8 @@ function App({ r }: { r: Report }) {
               ).map((a: any) => a[i] + "%"),
             ])}
           />
-          <h3>B07 · development diagnostics</h3>
+          <HaltNote />
+          <h3>B07 · experimental development diagnostics</h3>
           <Table
             cols={["Factor", "Raw SD", "Weighted SD", "Mean points on BUY"]}
             rows={r.contributions.map((x) => [
@@ -727,14 +887,15 @@ function App({ r }: { r: Report }) {
           <h3>Data access</h3>
           <p>
             Public builds include aggregate results. With authorised local
-            inputs, run .venv/bin/python -m v2.export --private at the
+            inputs, run .venv/bin/python -m v2.official_view for V1 at the
             repository root and npm run local inside frontend. Use the 127.0.0.1
             address only.
           </p>
         </article>
       )}
       <footer>
-        QuantEdge V2 · Historical simulations only &nbsp; / &nbsp; Lightweight Charts™ © 2025{" "}
+        QuantEdge V2 · Historical simulations only &nbsp; / &nbsp; Lightweight
+        Charts™ © 2025{" "}
         <a href="https://www.tradingview.com/">TradingView, Inc.</a>
       </footer>
     </main>

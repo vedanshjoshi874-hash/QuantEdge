@@ -42,11 +42,13 @@ function setup(host: HTMLDivElement, dark: boolean) {
   });
 }
 export function StockChart({
+  onSession,
   data,
   trades,
   dark,
 }: {
   data: Signal[];
+  onSession: (index: number) => void;
   trades: Row[];
   dark: boolean;
 }) {
@@ -130,6 +132,10 @@ export function StockChart({
       createSeriesMarkers(price, markers);
     }
     setHover(undefined);
+    c.subscribeClick((p) => {
+      const i = Number(p.logical);
+      if (p.logical != null && data[i]) onSession(i);
+    });
     c.subscribeCrosshairMove((p) =>
       setHover(p.logical == null ? undefined : data[Number(p.logical)]),
     );
