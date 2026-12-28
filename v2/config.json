@@ -1,0 +1,18 @@
+{
+  "symbols":["TCS.NS","RELIANCE.NS","LT.NS","TITAN.NS","SUNPHARMA.NS"],
+  "benchmark":"^NSEI","initial_capital":100000,"cost":0.002,
+  "development":["2022-01-01","2024-12-31"],
+  "validation":["2025-01-01","2025-12-31"],
+  "retrospective":["2026-01-01","2026-12-24"],
+  "weights":{
+    "static":[10,20,20,20,30],
+    "balanced":{"bull":[25,30,10,10,25],"sideways":[10,20,20,20,30],"bear":[10,10,10,35,35]},
+    "directional":{"bull":[35,30,10,5,20],"sideways":[20,20,10,20,30],"bear":[5,10,10,35,40]}
+  },
+  "grid":{
+    "A":{"profile":["balanced","directional"],"entry":[15,20,25]},
+    "B":{"slots":[2,4],"review":[5,10],"age":[0,10]},
+    "C":{"entry":[15,25],"exit":["patient","reversal","time","adaptive"]},
+    "D":{"profile":["balanced","directional"],"entry":[15,20],"slots":[3,5]}
+  }
+}

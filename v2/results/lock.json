@@ -1,0 +1,14 @@
+{
+  "overall": "B07",
+  "families": {
+    "A": "A05",
+    "B": "B07",
+    "C": "C08",
+    "D": "D06"
+  },
+  "source": {
+    "config.json": "c1664c6b55d24e9753acc1cd0ef9882bb24f936aabdb7366331e84169bdf2117",
+    "model.py": "6a732b747801e3a23db2ec93ea2bac1fafae8ee851f1b2366df0cb0862c02193",
+    "research.py": "940874a3225e793b5ff116ec362436036c07b5b4516c6b24d3db119ebcbc533d"
+  }
+}
