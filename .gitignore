@@ -29,7 +29,8 @@ htmlcov/
 .ssh/
 .codex/
 .agents/
-.streamlit/
+.streamlit/*
+!/.streamlit/config.toml
 PROJECT_CONTEXT.md
 
 # Vendor data and local backups

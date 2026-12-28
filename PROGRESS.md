@@ -53,3 +53,18 @@ FINAL_HOLDOUT_REPORT.md includes the official results, unresolved Reliance limit
 The owner accepted the 2026 result. The portfolio ended at ₹96,464.24 (−3.54%). Preserve the frozen strategy and do not reuse the observed holdout for tuning. The published v0.3.0-holdout checkpoint already contains the official report and metadata. This follow-up adds aggregate monthly returns, existing post-run diagnostics and the three-window README comparison.
 
 All 27 local tests passed. Verified 60 monthly returns, 124 trades, six input hashes, four official output hashes and all nine frozen manifest entries. The diagnostic CSVs were checked against the report and their saved baseline references. No rerun of the official evaluation. Keep vendor inputs, backups, daily series and ledgers private.
+
+## QuantEdge terminal redesign
+
+- Added terminal.py as a read-only Streamlit entry point with a CSS brand mark, dark theme, historical simulation badge, three research windows and eight workspaces. The earlier dashboard.py stays in the frozen manifest.
+- Overview and Risk Centre use saved daily curves locally and explicitly labelled month-end summaries on public checkouts. The maximum drawdown card retains the published daily value. The calculator is hypothetical and applies the frozen limits and fee assumption.
+- Added date-based stock decisions, five-factor contributions, verified simulation fills, EMA and volume overlays, journal filters and export. The laboratories show saved experiments only. The transparency page preserves negative performance and the Reliance entitlement limitation.
+- Public mode suppresses private file reads with QUANTEDGE_PUBLIC=1. Missing signals, prices and ledgers are never synthesized. Standalone deployment requires the new files and aggregate reports. The public-copy check used the existing Python environment.
+- All 33 local tests passed. A separate checkout-style copy without private data passed 30 with three explicit skips. Streamlit AppTest exercised all eight workspaces. Local Chrome rendered all eight at desktop width and the overview at 390 px. Nine frozen manifest entries verified unchanged.
+- No trading logic changes, official rerun, optimization, commit, push or deployment. Pending owner review of the terminal.
+
+## v0.4.0-dashboard · 28 December 2026
+
+Kept the approved terminal layout. Added the Overview conclusion and clarified that the resilience ablation compares rescaled portfolios and cannot isolate causality. Added Streamlit Community Cloud setup instructions for terminal.py with Python 3.12 and public mode.
+
+All 18 Plotly line endpoints matched the corresponding reported returns converted to rupees to the nearest paisa. This covers three series in three periods, both daily and month-end. All 35 local tests passed. A staged copy without vendor data or private ledgers passed 31 with four explicit skips using the same virtual environment. The nine manifest entries, six input hashes and four official output hashes matched. No official evaluation, optimization or deployment occurred.

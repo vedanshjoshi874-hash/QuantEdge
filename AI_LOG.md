@@ -61,3 +61,11 @@ Claude's independent review identified the date-boundary and reproducibility ris
 The team rejected PEG without verified earnings vintages, a speculative JFSL entitlement credit, frequency matching that would change trading decisions, and any further tuning after validation or holdout. The unresolved Reliance corporate-action bias remains disclosed. The official loss of 3.54% and underperformance against both benchmarks were accepted without strategy changes. Zero-cost diagnostics still lost 2.26%. The removal experiments do not establish causal effects.
 
 Codex verified the signed-off figures from existing curves, ledgers, summaries and hashes, derived monthly returns from saved levels and prepared an aggregate-only release. No official simulation or alternative experiment was repeated.
+
+## Read-only terminal implementation
+
+Codex added a Streamlit entry point, presentation helpers, theme and tests. The interface reads saved reports and labels monthly approximations where daily records are private. The initial inline SVG was stripped in the browser, so the logo uses CSS. Browser checks also identified a touch toolbar overlap and an automated test caught a missing configuration file in its isolated fixture. Corrections stayed in the interface and tests. The frozen source and performance artifacts were preserved. No synthetic returns or fills are shown.
+
+## Dashboard release verification
+
+Codex added the approved wording changes and verified line endpoints against saved performance. The first test also captured similarly named bars. Filtering for the three line traces resolved that test issue without changing chart data. Both local and public suites passed with the expected private-data skips. No strategy or official evaluation files changed.

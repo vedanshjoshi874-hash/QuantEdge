@@ -1,5 +1,7 @@
 # QuantEdge
 
+**Research-driven. Risk-aware. Explainable.**
+
 Historical, long-only Indian equity research with five explainable factors. The selected strategy uses trend (10%), momentum (20%), volume confirmation (20%), volatility (20%) and Relative Market Resilience (30%). Closing scores of at least 25 queue buys. Scores of zero or below queue exits. Orders execute at the next open subject to risk rules.
 
 [Strategy review](STRATEGY_REVIEW.md) · [Methodology](RESEARCH.md) · [Progress](PROGRESS.md)
@@ -52,17 +54,56 @@ The fixed universe can introduce survivorship bias. Correlated configurations ca
 
 ## View results locally
 
-Use Python 3.12. The aggregate comparison page works without any market download. Select **Official holdout** in the Streamlit sidebar.
+Use Python 3.12 and start Streamlit from the project root so it loads the dark theme. The new read-only application starts at **Overview** with the verified official holdout selected when available. Choose a research window and workspace in the sidebar. On mobile, open the sidebar with the top-left control.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 sha256sum -c results/research/manifest.sha256
 .venv/bin/python -m pytest -q -rs
-.venv/bin/python -m streamlit run dashboard.py
+.venv/bin/python -m streamlit run terminal.py --server.address 127.0.0.1
 ```
 
-The tests use simulated holdout data in a disposable repository. Two historical replay tests skip when private files are unavailable. The frozen source, strategy configuration and manifest correspond to `v0.2.1-strategy-frozen` at `776436080858833d71a7bff970df6572e711aedd`. The original evaluation metadata covers the four official outputs. The release monthly CSV was derived from the saved equity curve after evaluation.
+The original dashboard.py and the frozen manifest remain intact. terminal.py handles navigation and charts, terminal_data.py reads saved files and formats derived displays, and terminal.css supplies the responsive layout. The dashboard has no trading, download-from-vendor, optimization or evaluation controls.
+
+### Public research mode
+
+A checkout containing only tracked files needs no vendor download. For public hosting, use **terminal.py** as the entry point, deploy only public files and set the server environment variable `QUANTEDGE_PUBLIC=1`. Preview this mode with
+
+```bash
+QUANTEDGE_PUBLIC=1 .venv/bin/python -m streamlit run terminal.py --server.address 127.0.0.1
+```
+
+This setting disables reads of daily curves, stock prices, trades and individual signals in the terminal. It is not a substitute for keeping private files off the host. Use a separate, private checkout for local records. The app defaults to available local records when the switch is unset. No sample prices or signals are substituted.
+
+| Workspace | Available from public files | Additional private detail |
+|---|---|---|
+| Overview | KPIs, compounded month-end levels, month-end drawdown, heatmap, annual returns and mean allocation | Daily curves and drawdown |
+| Market Scanner | Coverage notice and frozen thresholds | Five-stock scores, sortable decisions and explanations by close |
+| Stock Analysis | Data availability notice | Candles, EMAs, volume, recorded fills, score history and weighted contributions |
+| Risk Centre | Exposure averages, risk rules and a hypothetical sizing calculator | Daily cash usage and halt flags |
+| Factor Laboratory | Resilience methodology, score dispersion and remove-one comparisons | Per-stock factor contributions |
+| Backtesting Lab | All-window comparison, archived grid, costs and calendar returns | No additional files needed |
+| Trade Journal | Data availability notice | Search, filters, entry and exit details and filtered CSV export |
+| Research Report | Frozen configuration, checks, limitations, AI disclosure and report downloads | No additional files needed |
+
+Public charts compound the saved monthly portfolio and benchmark returns from ₹100,000. Month-end drawdown can miss daily lows, so the maximum drawdown KPI always uses the published daily statistic. The 2026 series ends on 24 December. Signal strength is absolute score magnitude, not confidence. A closing decision is distinct from a simulated fill. After the holdout, alternative fees and four-factor tests were saved separately as diagnostics.
+
+The tests use simulated holdout data in a disposable repository. Two historical replay tests, the private terminal interaction test and the daily curve endpoint test skip when local files are unavailable. The frozen source, strategy configuration and manifest correspond to `v0.2.1-strategy-frozen` at `776436080858833d71a7bff970df6572e711aedd`. The original evaluation metadata covers the four official outputs. The release monthly CSV was derived from the saved equity curve after evaluation.
+
+### Streamlit Community Cloud
+
+1. Publish the dashboard checkpoint on GitHub and confirm that the branch includes the aggregate reports, terminal.py, terminal_data.py, terminal.css, .streamlit/config.toml and requirements.txt.
+2. In [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app** and deploy from GitHub. Select repository `vedanshjoshi874-hash/QuantEdge`, branch `main` and entry point `terminal.py`.
+3. In **Advanced settings**, choose Python 3.12 and add this top-level TOML entry in **Secrets**.
+
+```toml
+QUANTEDGE_PUBLIC = "1"
+```
+
+4. Save and deploy. Confirm **Public research mode** in the sidebar. The official overview should show ₹96,464.24 and −3.54%. Market Scanner, Stock Analysis and Trade Journal should explain why private records are unavailable.
+
+No vendor credentials or downloads are needed. Do not upload private files to the app. The release tests compare the last plotted value of each portfolio with its corresponding starting capital times one plus the saved return, rounded to the nearest paisa. See the [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy).
 
 ### Optional development and diagnostic validation replay
 
